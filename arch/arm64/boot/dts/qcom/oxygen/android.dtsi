@@ -1,6 +1,12 @@
 &firmware {
 	android {
-		/delete-node/ fstab;
 		/delete-node/ vbmeta;
+		/* Ubuntu Touch: lxc-android-config mounts vendor from the DT fstab; on oxygen vendor lives on "cust" */
+		fstab {
+			vendor {
+				dev = "/dev/block/platform/soc/7824900.sdhci/by-name/cust";
+				fsmgr_flags = "wait";
+			};
+		};
 	};
 };
