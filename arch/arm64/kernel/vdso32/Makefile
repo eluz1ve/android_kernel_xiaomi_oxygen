@@ -9,7 +9,14 @@ ifeq ($(cc-name),clang)
 else
   CC_ARM32 := $(CROSS_COMPILE_ARM32)$(cc-name)
 endif
+# With LLVM=1 there are no GNU arm32 binutils in PATH (hgabt llvm builds);
+# link the compat vDSO with the main linker, as upstream does with
+# LD_COMPAT ?= $(LD) when the linker is LLD.
+ifeq ($(ld-name),lld)
+LD_ARM32 ?= $(LD)
+else
 LD_ARM32 ?= $(CROSS_COMPILE_ARM32)ld
+endif
 
 # Same as cc-*option, but using CC_ARM32 instead of CC
 cc32-option = $(call try-run,\
